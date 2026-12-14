@@ -35,12 +35,13 @@
 
   if (reduce) {
     gsap.set(".curtain", { autoAlpha: 0 });
-    gsap.set("[data-reveal], [data-split], .aperture", { clearProps: "all", autoAlpha: 1 });
+    gsap.set("[data-reveal], [data-split], .aperture, .wa-float", { clearProps: "all", autoAlpha: 1 });
     gsap.set(".hero-visual .arch", { clipPath: "none" });
     return;
   }
 
   initCurtain();
+  initWhatsAppButton();
   initCursor();
   initMagnetic();
 
@@ -91,6 +92,15 @@
     window.addEventListener("pageshow", function (e) {
       if (e.persisted) { curtain.classList.remove("is-leaving"); gsap.set(curtain, { scaleY: 0 }); }
     });
+  }
+
+  /* ---------------- Floating WhatsApp button ---------------- */
+  function initWhatsAppButton() {
+    var wa = document.querySelector(".wa-float");
+    if (!wa) return;
+    gsap.fromTo(wa,
+      { autoAlpha: 0, y: 30, scale: 0.6 },
+      { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, delay: 1.6, ease: "back.out(1.8)" });
   }
 
   /* ---------------- Header ---------------- */
