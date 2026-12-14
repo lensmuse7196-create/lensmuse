@@ -606,3 +606,10 @@ html { overflow-x: hidden; }
 .curtain .logo { max-width: 92vw; }
 .logo--lg .logo-script { font-size: clamp(2.6rem, 11vw, 6.6rem); }
 .logo--lg .logo-cam { width: clamp(60px, 16vw, 150px); }
+
+/* ---------- Icon + text contact links (footer, contact page) ---------- */
+.ico-link { display: inline-flex; align-items: center; gap: 10px; }
+.ico-link .ico { flex: none; width: 18px; height: 18px; }
+.contact-list .ico-link { gap: 14px; }
+.contact-list .ico-link .ico { width: 24px; height: 24px; color: var(--rose); }
+.contact-list .ico-link span { min-width: 0; }
