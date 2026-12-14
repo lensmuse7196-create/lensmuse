@@ -319,6 +319,7 @@
     c.innerHTML = '<span class="cursor-label">View</span>';
     document.body.appendChild(c);
     var label = c.firstChild;
+    gsap.set(c, { xPercent: -50, yPercent: -50 });
     var xTo = gsap.quickTo(c, "x", { duration: 0.45, ease: "power3" });
     var yTo = gsap.quickTo(c, "y", { duration: 0.45, ease: "power3" });
     var shown = false;
@@ -330,9 +331,10 @@
     document.addEventListener("pointerover", function (e) {
       var view = e.target.closest("[data-cursor='view']");
       var link = e.target.closest("a, button, [data-magnetic]");
-      if (view) { gsap.to(c, { scale: 5.4, duration: 0.4 }); gsap.to(label, { opacity: 1, scale: 0.19, duration: 0.3 }); }
-      else if (link) { gsap.to(c, { scale: 2.6, duration: 0.35 }); gsap.to(label, { opacity: 0, duration: 0.2 }); }
-      else { gsap.to(c, { scale: 1, duration: 0.35 }); gsap.to(label, { opacity: 0, duration: 0.2 }); }
+      var size = view ? 78 : link ? 36 : 14;
+      c.classList.toggle("is-view", !!view);
+      gsap.to(c, { width: size, height: size, duration: 0.4, ease: "power3.out", overwrite: "auto" });
+      gsap.to(label, { opacity: view ? 1 : 0, duration: view ? 0.3 : 0.15, delay: view ? 0.1 : 0, overwrite: "auto" });
     });
   }
 
