@@ -171,8 +171,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   visibility: hidden; clip-path: inset(0 0 100% 0);
 }
 .mobile-menu ul { display: grid; gap: 4px; }
-.mobile-menu a { font-family: var(--f-display); font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1.15; display: inline-block; }
-.mobile-menu .mm-foot { margin-top: 40px; font-size: 0.9rem; color: var(--ink-2); }
+.mobile-menu nav a { font-family: var(--f-display); font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1.15; display: inline-block; }
+.mobile-menu .mm-foot { margin-top: 40px; font-size: 0.95rem; line-height: 1.9; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 22px; }
+.mobile-menu .mm-foot a { font-family: var(--f-body); white-space: nowrap; }
+.mobile-menu .mm-foot a:hover { color: var(--rose); }
 
 /* ---------- Page curtain transition ---------- */
 .curtain {
