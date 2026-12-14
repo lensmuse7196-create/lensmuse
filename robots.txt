@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.insanelensmuse.com/sitemap.xml
+Sitemap: https://lensmuse.vercel.app/sitemap.xml
