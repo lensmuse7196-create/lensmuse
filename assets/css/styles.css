@@ -593,3 +593,13 @@ img.frame-fill { top: -12%; left: 0; width: 100%; height: 124%; max-width: none;
 /* Footer credit */
 .credit a { color: var(--on-night); border-bottom: 1px solid var(--line-night); transition: border-color 0.3s; }
 .credit a:hover { border-bottom-color: var(--on-night); }
+
+/* ---------- Mobile: never let anything widen the page past the screen ----------
+   Phones size the page to its widest content at load (e.g. the intro logo before its font
+   loads). That pushed fixed elements such as the WhatsApp button partly off-screen. */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+.curtain, .mobile-menu, .site-header { overflow: hidden; }
+.curtain .logo { max-width: 92vw; }
+.logo--lg .logo-script { font-size: clamp(2.6rem, 11vw, 6.6rem); }
+.logo--lg .logo-cam { width: clamp(60px, 16vw, 150px); }
