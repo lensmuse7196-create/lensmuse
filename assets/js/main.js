@@ -486,20 +486,31 @@
     });
   }
 
-  /* ---------------- Contact form (no backend needed: opens email) ---------------- */
+  /* ---------------- Contact form: Web3Forms (falls back to email app until a key is set) ---------------- */
   function initContactForm() {
     var form = document.querySelector("[data-contact-form]");
     if (!form) return;
     var status = form.querySelector(".form-status");
-    form.addEventListener("submit", function (e) {
-      // If a real form endpoint (e.g. Formspree) is set as action, let it submit normally.
-      if (form.getAttribute("action") && form.getAttribute("action").indexOf("mailto:") !== 0) return;
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      var d = new FormData(form);
-      var to = form.getAttribute("data-email");
-      var subject = "Enquiry: " + (d.get("service") || "General") + " — " + (d.get("name") || "");
-      var body = [
+    var button = form.querySelector('button[type="submit"]');
+    var buttonHtml = button ? button.innerHTML : "";
+    var keyInput = form.querySelector('input[name="access_key"]');
+    function hasKey() { return !!(keyInput && keyInput.value && keyInput.value.indexOf("YOUR_") !== 0); }
+    var waUrl = form.getAttribute("data-whatsapp");
+
+    function setStatus(html, isError) {
+      if (!status) return;
+      status.innerHTML = html;
+      status.style.color = isError ? "#a33a2f" : "";
+      if (window.gsap) window.gsap.fromTo(status, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5 });
+    }
+    function setSending(on) {
+      if (!button) return;
+      button.disabled = on;
+      button.style.opacity = on ? "0.6" : "";
+      button.innerHTML = on ? "Sending&hellip;" : buttonHtml;
+    }
+    function summary(d) {
+      return [
         "Name: " + (d.get("name") || ""),
         "Email: " + (d.get("email") || ""),
         "Phone: " + (d.get("phone") || ""),
@@ -508,8 +519,42 @@
         "",
         d.get("message") || ""
       ].join("\n");
-      window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      if (status) status.textContent = "Your email app should open with your message ready to send.";
+    }
+    function openEmailApp(d) {
+      var subject = "Enquiry: " + (d.get("service") || "General") + " - " + (d.get("name") || "");
+      window.location.href = "mailto:" + form.getAttribute("data-email") +
+        "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(summary(d));
+      setStatus("Your email app should open with your message ready to send.");
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var d = new FormData(form);
+      if (d.get("botcheck")) return; // spam bot filled the hidden field
+      if (!hasKey() || !window.fetch) { openEmailApp(d); return; }
+
+      // Make the email you receive easy to read and reply to
+      d.set("subject", "New enquiry: " + (d.get("service") || "General") + " from " + (d.get("name") || "website visitor"));
+      d.set("replyto", d.get("email") || "");
+      setSending(true);
+      setStatus("");
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(d))
+      })
+        .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, json: j }; }); })
+        .then(function (r) {
+          if (!r.ok || !r.json.success) throw new Error(r.json && r.json.message);
+          form.reset();
+          setStatus("Thank you! Your enquiry has been sent. We'll get back to you soon.");
+        })
+        .catch(function () {
+          setStatus('Sorry, your message could not be sent. Please try again, or ' +
+            '<a href="' + waUrl + '" target="_blank" rel="noopener" style="text-decoration:underline">message us on WhatsApp</a>.', true);
+        })
+        .then(function () { setSending(false); });
     });
   }
 })();
