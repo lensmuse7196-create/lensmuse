@@ -589,3 +589,7 @@ img.frame-fill { top: -12%; left: 0; width: 100%; height: 124%; max-width: none;
   .wa-float-icon::before { animation: none; }
   .js .wa-float { opacity: 1; visibility: visible; }
 }
+
+/* Footer credit */
+.credit a { color: var(--on-night); border-bottom: 1px solid var(--line-night); transition: border-color 0.3s; }
+.credit a:hover { border-bottom-color: var(--on-night); }
