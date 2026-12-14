@@ -19,8 +19,8 @@ Unique titles and meta descriptions, canonical URLs, Open Graph/Twitter cards, J
 
 ## Before going live
 1. **Domain:** replace `https://www.insanelensmuse.com` everywhere (HTML files, `sitemap.xml`, `robots.txt`) with your real domain.
-2. **Email:** replace `hello@insanelensmuse.com` with your real address.
-3. Add phone number, city/location and social links if you want them shown (also helps local search).
+2. **Contact:** email lensmuse7196@gmail.com, phone 0816 675 7821 (already set).
+3. Add city/location and social links if you want them shown (also helps local search).
 4. Submit `sitemap.xml` in Google Search Console.
 
 ## Adding photos
