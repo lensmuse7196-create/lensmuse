@@ -1,0 +1,9 @@
+# Original full-size photos (100+ MB). The site uses the optimised copies in assets/img/work/.
+/*.jpg
+/*.jpeg
+/*.png
+/originals/
+Thumbs.db
+.DS_Store
+/.claude/
+/assets/img/work/sizes.json
